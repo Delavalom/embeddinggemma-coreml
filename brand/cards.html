@@ -24,7 +24,8 @@
   #banner .act { display: flex; align-items: center; gap: 22px; margin-top: 30px; }
   #banner .pill { height: 46px; padding: 0 24px; font-size: 18px; }
   #banner .note { font-size: 16px; }
-  #banner .stats { position: absolute; left: 88px; bottom: 76px; display: grid; grid-template-columns: repeat(3, 230px); gap: 44px; }
+  #banner .tm { position: absolute; left: 88px; bottom: 30px; font-size: 13px; opacity: .8; }
+  #banner .stats { position: absolute; left: 88px; bottom: 84px; display: grid; grid-template-columns: repeat(3, 230px); gap: 44px; }
   #banner .stat .rule { margin-bottom: 14px; }
   #banner .stat .t-tall { font-size: 92px; }
   #banner .stat .sub { font-size: 18px; margin-top: 8px; }
@@ -49,6 +50,7 @@
   #portrait .row .sub { font-size: 30px; }
   #portrait .pill { position: absolute; left: 96px; bottom: 84px; height: 58px; padding: 0 30px; font-size: 23px; }
   #portrait .foot { position: absolute; left: 96px; top: 1150px; font-size: 20px; }
+  #portrait .tm { position: absolute; left: 96px; bottom: 40px; font-size: 16px; opacity: .8; }
 </style>
 </head>
 <body>
@@ -56,9 +58,9 @@
 <!-- BANNER: marble pooled at the right edge -->
 <section class="card stage tint-lime" id="banner">
   <div class="in">
-    <div class="over t-over sub">Open source · unofficial · iPhone and Mac</div>
-    <h1 class="t-display"><em>EmbeddingGemma 2</em><br>for Core ML</h1>
-    <p class="lede t-body sub">Find photos by typing words. <b>It all runs on the phone.</b></p>
+    <div class="over t-over sub">Google DeepMind's model · unofficial Core ML conversion</div>
+    <h1 class="t-display"><em>EmbeddingGemma 2</em><br>by Google DeepMind</h1>
+    <p class="lede t-body sub">Now on iPhone and Mac. <b>Find photos by typing words.</b></p>
     <div class="act"><span class="pill pill--primary">Free on Hugging Face</span><span class="note t-body sub">Timed on an iPhone 13 Pro Max</span></div>
   </div>
   <div class="stats">
@@ -66,6 +68,7 @@
     <div class="stat"><div class="rule"></div><div class="t-tall">6.7<span class="unit">ms</span></div><div class="sub t-body">to answer a search</div></div>
     <div class="stat"><div class="rule"></div><div class="t-tall">353<span class="unit">MB</span></div><div class="sub t-body">one download</div></div>
   </div>
+  <div class="tm t-body sub">Unofficial. Not made or endorsed by Google. Gemma is a trademark of Google LLC.</div>
 </section>
 
 <!-- STAT: speed (drops, warm) -->
@@ -101,7 +104,7 @@
 <!-- PORTRAIT: social post (ribbon) -->
 <section class="card stage tint-lime" id="portrait">
   <div class="in">
-    <div class="over t-over sub">EmbeddingGemma 2 for Core ML</div>
+    <div class="over t-over sub">Google DeepMind's EmbeddingGemma 2, on Core ML</div>
     <h1 class="t-display">Search your photos <em>by typing words.</em></h1>
     <p class="lede t-body sub">It all runs <b>right on the phone.</b></p>
   </div>
@@ -112,6 +115,7 @@
   </div>
   <span class="pill pill--primary">Free on Hugging Face</span>
   <div class="foot t-body sub">Timed on an iPhone 13 Pro Max</div>
+  <div class="tm t-body sub">Unofficial conversion. Not made or endorsed by Google. Gemma is a trademark of Google LLC.</div>
 </section>
 
 <script src="lava.js"></script>
@@ -122,11 +126,11 @@
   // One lava pattern per card; `avoid` keeps the lava out from behind text.
   document.fonts.ready.then(() => {
     const at = (id, f) => { if (!q || q === id) f($(id)); };
-    at("banner", el => LAVA.mount(el, "marble", { seed: 3, focus: { x: 0.98, y: 0.42, r: 0.3 }, avoid: [".in > *", ".act > *", ".stats .stat > *"] }));
+    at("banner", el => LAVA.mount(el, "marble", { seed: 3, focus: { x: 0.98, y: 0.42, r: 0.3 }, avoid: [".in > *", ".act > *", ".stats .stat > *", ".tm"] }));
     at("speed", el => LAVA.mount(el, "drops", { seed: 5, tone: "warm", avoid: [".num", ".txt > *", ".pill"] }));
     at("size", el => LAVA.mount(el, "glow", { seed: 7, avoid: [".num", ".txt > *", ".pill"] }));
     at("match", el => LAVA.mount(el, "peek", { seed: 7, avoid: [".num", ".txt > *", ".pill"] }));
-    at("portrait", el => LAVA.mount(el, "ribbon", { seed: 7, avoid: [".in > *", ".row > *", ".pill", ".foot"] }));
+    at("portrait", el => LAVA.mount(el, "ribbon", { seed: 7, avoid: [".in > *", ".row > *", ".pill", ".foot", ".tm"] }));
     document.body.dataset.ready = "1";
   });
 </script>
