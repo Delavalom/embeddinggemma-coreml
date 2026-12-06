@@ -4,17 +4,31 @@ base_model: google/embeddinggemma-2
 base_model_relation: quantized
 library_name: coreml
 pipeline_tag: feature-extraction
-tags: [coreml, embeddings, multimodal-embedding, image-text, sentence-similarity, ios, macos, neural-engine]
+tags: [coreml, embeddings, multimodal-embedding, image-text, sentence-similarity, ios, macos, neural-engine, apple,
+  on-device, swift, matryoshka]
+thumbnail: https://huggingface.co/$repo/resolve/main/assets/social.jpg
 ---
 
 <!-- Rendered by stages/s7_publish (card.py + model_card.md) from the stage reports. Do not edit on the Hub. -->
 
 # EmbeddingGemma 2 for Core ML
 
+![EmbeddingGemma 2 by Google DeepMind, as an unofficial Core ML conversion for iPhone and Mac: find photos by typing words.](https://huggingface.co/$repo/resolve/main/assets/banner.png)
+
 This is [`$base_repo`](https://huggingface.co/$base_repo) (Google DeepMind's text and image embedding model, one
 shared 768-d space) converted to **multifunction Core ML models that run on the Apple Neural Engine**, one per image
-budget. Every stage of the conversion was checked against the original PyTorch model. It is an unofficial conversion. It is not made or
-endorsed by Google.
+budget. Every stage of the conversion was checked against the original PyTorch model. It is an unofficial
+conversion. It is not made or endorsed by Google. The model and its training are Google DeepMind's work; this repo
+only converts and packages it. Gemma is a trademark of Google LLC.
+
+<p>
+  <img src="https://huggingface.co/$repo/resolve/main/assets/card-speed.png" width="450" alt="64 ms to read one photo on an iPhone 13 Pro Max: the middle time of 1,000 real photos.">
+  <img src="https://huggingface.co/$repo/resolve/main/assets/card-size.png" width="450" alt="353 MB is the whole download. After that, search runs right on the phone.">
+  <img src="https://huggingface.co/$repo/resolve/main/assets/card-match.png" width="450" alt="96% of its top 10 results match the full-size model, on 200 texts and 200 images.">
+</p>
+
+Each number on these images is listed with its source in the GitHub repo's
+[`brand/NUMBERS.md`](https://github.com/$github/blob/main/brand/NUMBERS.md).
 
 - **Base model:** `$base_repo` at revision `$base_revision` (`model.safetensors` sha256 `$base_sha256`).
 - **Modalities:** text and images. Audio and video are not converted.

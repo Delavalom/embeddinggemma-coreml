@@ -57,3 +57,7 @@ bench-device:
 # s7 runs in the reference group: it is the locked environment that has huggingface_hub.
 publish *flags:
     uv run --exact --group reference python -m stages.s7_publish.run {{flags}}
+
+# Update only the Hugging Face model card (README.md + assets/). Dry run unless --confirm.
+publish-card *flags:
+    uv run --exact --group reference python -m stages.s7_publish.card_update {{flags}}

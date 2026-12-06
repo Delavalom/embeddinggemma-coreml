@@ -4,6 +4,7 @@ per budget. The heavy parts (egcm-parity, Core ML, the device, the Hub) are repl
 import json
 
 import pytest
+from PIL import Image
 from test_published import BUDGET_FUNCTIONS, fake_tokenizer, needs_aa, put_s4
 
 from egcm import published
@@ -101,11 +102,14 @@ def test_build_upload_has_both_budget_folders(tmp_path, monkeypatch):
     (tmp_path / "docs" / "RESULTS.md").write_text("| r |\n")
     (tmp_path / "NOTICE").write_text("n\n")
     (tmp_path / "LICENSE").write_text("apache\n")
+    (tmp_path / "brand").mkdir()
+    for src in s7.CARD_ASSETS.values():  # the card's images (brand/render.sh)
+        Image.new("RGB", (2560, 1280)).save(tmp_path / "brand" / src)
     monkeypatch.setattr(s7.published, "tokenizer_source", lambda root=None: tmp_path / "src" / "snapshot")
     out = tmp_path / "upload"
     (out / "EmbeddingGemma2.mlpackage").mkdir(parents=True)  # a flat layout from an older upload is removed
     shas = s7.build_upload(tmp_path, "me/model", "v1.0.0", out)
-    assert sorted(p.name for p in out.iterdir()) == ["LICENSE", "NOTICE", "README.md", "b280", "b70"]
+    assert sorted(p.name for p in out.iterdir()) == ["LICENSE", "NOTICE", "README.md", "assets", "b280", "b70"]
     for b in ("70", "280"):
         f = out / f"b{b}"
         assert shas["manifest_json_sha256"][b] == published.sha256_file(f / "manifest.json")
@@ -115,6 +119,7 @@ def test_build_upload_has_both_budget_folders(tmp_path, monkeypatch):
         listed = [e["path"] for e in json.loads((f / "files.json").read_text())]
         assert "EmbeddingGemma2.aar" not in listed and "manifest.json" not in listed  # the plain layout only
         assert json.loads((f / "manifest.json").read_text())["image_budget"] == int(b)
+    assert sorted(p.name for p in (out / "assets").iterdir()) == sorted([*s7.CARD_ASSETS, s7.SOCIAL_JPG])
     card = (out / "README.md").read_text()
     assert "`b<budget>/EmbeddingGemma2.aar`" in card and "`b70/`" in card and "`b280/`" in card
 
