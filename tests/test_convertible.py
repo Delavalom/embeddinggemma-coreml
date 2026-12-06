@@ -27,6 +27,19 @@ ct = pytest.importorskip("coremltools")
 on_mac = pytest.mark.skipif(platform.system() != "Darwin", reason="Core ML runtime needs macOS")
 
 
+def has_neural_engine() -> bool:
+    """False on Macs without one, e.g. GitHub's macOS runners (virtual machines): there Core ML places every op on
+    the CPU, so a placement check says nothing about the model."""
+    if platform.system() != "Darwin":
+        return False
+    from coremltools.models.compute_device import MLComputeDevice, MLNeuralEngineComputeDevice
+
+    return any(isinstance(d, MLNeuralEngineComputeDevice) for d in MLComputeDevice.get_all_compute_devices())
+
+
+needs_ane = pytest.mark.skipif(not has_neural_engine(), reason="this machine has no Neural Engine")
+
+
 class Block(torch.nn.Module):
     def __init__(self, hidden, heads, kv_heads, head_dim, S, halves):
         super().__init__()
@@ -90,7 +103,7 @@ def test_converts_and_matches_torch(case):
     assert np.abs(got - want).max() <= 2e-2 * np.abs(want).max()  # fp16 compute
 
 
-@on_mac
+@needs_ane
 @pytest.mark.parametrize("case", list(REAL))
 def test_every_op_on_neural_engine(case):
     from coremltools.models.compute_plan import MLComputePlan
