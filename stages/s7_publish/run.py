@@ -154,6 +154,12 @@ def model_card(repo: str, results_md: str, values: dict[str, str] | None = None,
 
 # Shipped next to the model (Apache-2.0 section 4(a) and 4(d): the license text and the NOTICE).
 UPLOAD_EXTRAS = ("LICENSE", "NOTICE")
+# The card's images: assets/<name> on the Hub <- brand/<file> here (rendered by brand/render.sh; numbers in
+# brand/NUMBERS.md). assets/social.jpg (the card's `thumbnail`) is made from the banner by write_assets.
+CARD_ASSETS = {"banner.png": "banner.png", "card-speed.png": "card-speed.png", "card-size.png": "card-size.png",
+               "card-match.png": "card-match.png"}
+SOCIAL_JPG = "social.jpg"
+SOCIAL_SIZE = (1280, 640)
 RELEASE_NOTES_DIR = Path("docs/release-notes")
 
 
@@ -171,6 +177,7 @@ def build_upload(root: Path, repo: str, tag: str, out: Path) -> dict:
         manifest_sha[str(b)] = manifest.write(v, out, revision=tag)  # s4's gated archive, as is
     write_card(root, repo, out)
     copy_extras(root, out)
+    write_assets(root, out)
     if found := files_with_home_paths(out.rglob("*")):
         raise RuntimeError(f"the upload names absolute local paths: {found}")
     return {"files_json_sha256": files_sha, "manifest_json_sha256": manifest_sha}
@@ -187,6 +194,23 @@ def write_card(root: Path, repo: str, out: Path) -> None:
 def copy_extras(root: Path, out: Path) -> None:
     for name in UPLOAD_EXTRAS:
         shutil.copyfile(root / name, out / name)
+
+
+def write_assets(root: Path, out: Path) -> list[str]:
+    """out/assets/: the card's images from brand/, plus social.jpg (the banner at 1280x640, the card's thumbnail).
+    Returns their paths relative to `out`. A missing image raises: the card links to every one."""
+    from PIL import Image  # reference group (via torchvision)
+
+    (out / "assets").mkdir(parents=True, exist_ok=True)
+    names = []
+    for name, src in CARD_ASSETS.items():
+        if not (root / "brand" / src).is_file():
+            raise FileNotFoundError(f"brand/{src} is missing; run `sh brand/render.sh`")
+        shutil.copyfile(root / "brand" / src, out / "assets" / name)
+        names.append(f"assets/{name}")
+    with Image.open(root / "brand" / CARD_ASSETS["banner.png"]) as im:
+        im.convert("RGB").resize(SOCIAL_SIZE, Image.LANCZOS).save(out / "assets" / SOCIAL_JPG, quality=85)
+    return [*names, f"assets/{SOCIAL_JPG}"]
 
 
 def release_notes(root: Path, tag: str, out: Path) -> Path:

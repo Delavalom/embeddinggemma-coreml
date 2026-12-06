@@ -50,6 +50,22 @@ Only then is `metrics.confirmed = true` set (the one gate, `[s7_publish].confirm
 
 Before running it, go through `docs/publish-checklist.md`.
 
+## Updating only the model card
+
+`just publish-card` re-renders the card for the model that is already published and uploads nothing else:
+
+```
+just publish-card            # dry run: writes artifacts/s7_publish/card/, prints the diff against the live card
+just publish-card --confirm  # one Hub commit: README.md and assets/
+```
+
+It reads the repo, revision and `manifest.json` pins from `DefaultModel.swift`, downloads each
+`b<budget>/manifest.json` at that revision and refuses if its sha256 differs from the pin. The card's images are
+`brand/banner.png` and the three stat cards (`brand/render.sh`; every number is in `brand/NUMBERS.md`), uploaded as
+`assets/`, plus `assets/social.jpg` (the banner at 1280x640), the card's `thumbnail`. A full publish ships the same
+`assets/`. The model files and the pinned revision do not change, so apps are unaffected. It refuses while any card
+value is still pending (it needs the stage reports under `artifacts/`).
+
 `--tag` overrides `v1.0.0`.
 
 ## Known failure modes
