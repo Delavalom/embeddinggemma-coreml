@@ -15,3 +15,6 @@ Examples/PhotoSearchDemo/Model/
 scripts/probes/ios-load-probe/Team.xcconfig
 scripts/probes/ios-load-probe/*.xcodeproj
 scripts/probes/ios-load-probe/ProbeModels/
+
+# brand/: renders not shown in README.md (rebuild with sh brand/render.sh)
+brand/out/
