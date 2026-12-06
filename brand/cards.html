@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EmbeddingGemma Core ML cards</title>
+<link rel="stylesheet" href="labs.css">
+<!-- Every number here is listed with its source in NUMBERS.md. Render with: sh brand/render.sh -->
+<style>
+  body { background: #0e0d0e; padding: 40px; display: flex; flex-direction: column; gap: 32px; align-items: flex-start; }
+  body.solo { background: transparent; padding: 0; gap: 0; }
+  body.solo .card:not(.on) { display: none; }
+  .card { flex: none; }
+  .t-body b { font-weight: 700; }
+  .unit { font-size: .42em; font-stretch: 100%; font-weight: 700; margin-left: .08em; letter-spacing: 0; }
+
+  /* ---- README banner, 1280x640 (also GitHub's social preview size) ---- */
+  #banner { width: 1280px; height: 640px; }
+  #banner .in { position: absolute; left: 88px; top: 84px; }
+  #banner .over { font-size: 17px; }
+  #banner h1 { font-size: 70px; margin-top: 22px; }
+  h1 em { font-style: normal; color: var(--paper); }
+  #banner .lede { font-size: 29px; margin-top: 22px; }
+  #banner .act { display: flex; align-items: center; gap: 22px; margin-top: 30px; }
+  #banner .pill { height: 46px; padding: 0 24px; font-size: 18px; }
+  #banner .note { font-size: 16px; }
+  #banner .stats { position: absolute; left: 88px; bottom: 76px; display: grid; grid-template-columns: repeat(3, 230px); gap: 44px; }
+  #banner .stat .rule { margin-bottom: 14px; }
+  #banner .stat .t-tall { font-size: 92px; }
+  #banner .stat .sub { font-size: 18px; margin-top: 8px; }
+
+  /* ---- stat cards, 900x260 ---- */
+  .stat-card { width: 900px; height: 260px; }
+  .stat-card .num { position: absolute; left: 52px; top: 50%; transform: translateY(-50%); font-size: 150px; }
+  .stat-card .txt { position: absolute; left: 380px; top: 46px; width: 430px; }
+  .stat-card h2 { font-size: 27px; }
+  .stat-card .sub { font-size: 17px; margin-top: 12px; }
+  .stat-card .pill { position: absolute; left: 380px; bottom: 44px; height: 36px; padding: 0 18px; font-size: 15px; }
+
+  /* ---- portrait card, 1080x1350 ---- */
+  #portrait { width: 1080px; height: 1350px; }
+  #portrait .in { position: absolute; left: 96px; top: 240px; width: 820px; }
+  #portrait .over { font-size: 22px; }
+  #portrait h1 { font-size: 80px; margin-top: 28px; }
+  #portrait .lede { font-size: 32px; margin-top: 28px; }
+  #portrait .rows { position: absolute; left: 96px; top: 690px; width: 820px; display: grid; gap: 22px; }
+  #portrait .row { display: grid; grid-template-columns: 330px 1fr; align-items: center; padding-top: 18px; border-top: 1px solid rgba(250,253,253,.28); }
+  #portrait .row .t-tall { font-size: 104px; }
+  #portrait .row .sub { font-size: 30px; }
+  #portrait .pill { position: absolute; left: 96px; bottom: 84px; height: 58px; padding: 0 30px; font-size: 23px; }
+  #portrait .foot { position: absolute; left: 96px; top: 1150px; font-size: 20px; }
+</style>
+</head>
+<body>
+
+<!-- BANNER: marble pooled at the right edge -->
+<section class="card stage tint-lime" id="banner">
+  <div class="in">
+    <div class="over t-over sub">Open source · unofficial · iPhone and Mac</div>
+    <h1 class="t-display"><em>EmbeddingGemma 2</em><br>for Core ML</h1>
+    <p class="lede t-body sub">Find photos by typing words. <b>It all runs on the phone.</b></p>
+    <div class="act"><span class="pill pill--primary">Free on Hugging Face</span><span class="note t-body sub">Timed on an iPhone 13 Pro Max</span></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="rule"></div><div class="t-tall">64<span class="unit">ms</span></div><div class="sub t-body">to read one photo</div></div>
+    <div class="stat"><div class="rule"></div><div class="t-tall">6.7<span class="unit">ms</span></div><div class="sub t-body">to answer a search</div></div>
+    <div class="stat"><div class="rule"></div><div class="t-tall">353<span class="unit">MB</span></div><div class="sub t-body">one download</div></div>
+  </div>
+</section>
+
+<!-- STAT: speed (drops, warm) -->
+<section class="card stage tint-lime stat-card" id="speed">
+  <div class="num t-tall">64<span class="unit">ms</span></div>
+  <div class="txt">
+    <h2 class="t-head">to read one photo.</h2>
+    <p class="sub t-body">The middle time of <b>1,000</b> real photos.</p>
+  </div>
+  <span class="pill pill--primary">iPhone 13 Pro Max</span>
+</section>
+
+<!-- STAT: size (glow) -->
+<section class="card stage tint-lime stat-card" id="size">
+  <div class="num t-tall">353<span class="unit">MB</span></div>
+  <div class="txt">
+    <h2 class="t-head">is the whole download.</h2>
+    <p class="sub t-body">After that, search runs <b>right on the phone.</b></p>
+  </div>
+  <span class="pill pill--primary">Free on Hugging Face</span>
+</section>
+
+<!-- STAT: match with the original (peek) -->
+<section class="card stage tint-lime stat-card" id="match">
+  <div class="num t-tall">96<span class="unit">%</span></div>
+  <div class="txt">
+    <h2 class="t-head">of its top 10 results match the full-size model.</h2>
+    <p class="sub t-body">Even after we shrank it to fit a phone.</p>
+  </div>
+  <span class="pill pill--primary">200 texts · 200 images</span>
+</section>
+
+<!-- PORTRAIT: social post (ribbon) -->
+<section class="card stage tint-lime" id="portrait">
+  <div class="in">
+    <div class="over t-over sub">EmbeddingGemma 2 for Core ML</div>
+    <h1 class="t-display">Search your photos <em>by typing words.</em></h1>
+    <p class="lede t-body sub">It all runs <b>right on the phone.</b></p>
+  </div>
+  <div class="rows">
+    <div class="row"><div class="t-tall">64<span class="unit">ms</span></div><div class="sub t-body">to read one photo</div></div>
+    <div class="row"><div class="t-tall">6.7<span class="unit">ms</span></div><div class="sub t-body">to answer a search</div></div>
+    <div class="row"><div class="t-tall">353<span class="unit">MB</span></div><div class="sub t-body">one download</div></div>
+  </div>
+  <span class="pill pill--primary">Free on Hugging Face</span>
+  <div class="foot t-body sub">Timed on an iPhone 13 Pro Max</div>
+</section>
+
+<script src="lava.js"></script>
+<script>
+  const q = new URLSearchParams(location.search).get("card");
+  if (q) { document.body.classList.add("solo"); document.getElementById(q).classList.add("on"); }
+  const $ = id => document.getElementById(id);
+  // One lava pattern per card; `avoid` keeps the lava out from behind text.
+  document.fonts.ready.then(() => {
+    const at = (id, f) => { if (!q || q === id) f($(id)); };
+    at("banner", el => LAVA.mount(el, "marble", { seed: 3, focus: { x: 0.98, y: 0.42, r: 0.3 }, avoid: [".in > *", ".act > *", ".stats .stat > *"] }));
+    at("speed", el => LAVA.mount(el, "drops", { seed: 5, tone: "warm", avoid: [".num", ".txt > *", ".pill"] }));
+    at("size", el => LAVA.mount(el, "glow", { seed: 7, avoid: [".num", ".txt > *", ".pill"] }));
+    at("match", el => LAVA.mount(el, "peek", { seed: 7, avoid: [".num", ".txt > *", ".pill"] }));
+    at("portrait", el => LAVA.mount(el, "ribbon", { seed: 7, avoid: [".in > *", ".row > *", ".pill", ".foot"] }));
+    document.body.dataset.ready = "1";
+  });
+</script>
+</body>
+</html>

@@ -1,5 +1,7 @@
 # EmbeddingGemma 2 for Core ML
 
+![EmbeddingGemma 2 for Core ML: find photos by typing words, all on the phone. 64 ms to read one photo, 6.7 ms to answer a search, 353 MB download, timed on an iPhone 13 Pro Max.](brand/banner.png)
+
 This repo converts Google DeepMind's [`google/embeddinggemma-2`](https://huggingface.co/google/embeddinggemma-2)
 (text and image embeddings in one 768-d space) into a multifunction Core ML model that runs on the Apple Neural
 Engine. Every stage of the conversion is checked against the original model. The repo also ships a Swift package
@@ -13,6 +15,14 @@ for using the model in iOS and macOS apps.
 - **The demo:** [`Examples/PhotoSearchDemo`](Examples/PhotoSearchDemo/README.md) indexes the newest 1,000 photos on
   an iPhone and searches them by text, fully on-device.
 - **The numbers:** [`docs/RESULTS.md`](docs/RESULTS.md), generated from the stage reports.
+
+<p>
+  <img src="brand/card-speed.png" width="450" alt="64 ms to read one photo: the middle time of 1,000 real photos on an iPhone 13 Pro Max.">
+  <img src="brand/card-size.png" width="450" alt="353 MB is the whole download. After that, search runs right on the phone.">
+  <img src="brand/card-match.png" width="450" alt="96% of its top 10 results match the full-size model, on 200 texts and 200 images.">
+</p>
+
+Each number on these images and its source is listed in [`brand/NUMBERS.md`](brand/NUMBERS.md).
 
 This is an unofficial conversion. It is not made or endorsed by Google.
 
