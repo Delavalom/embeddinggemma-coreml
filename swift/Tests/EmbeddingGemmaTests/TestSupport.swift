@@ -72,6 +72,7 @@ enum TestSupport {
 actor TokenizerCache {
   static let shared = TokenizerCache()
   private var done = Set<URL>()
+  private var inFlight: [URL: Task<Void, any Error>] = [:]
   private var sharedEncoder: Task<TextEncoder, any Error>?
 
   /// One TextEncoder for all tests (loading the 32 MB tokenizer takes seconds in debug builds).
@@ -80,12 +81,20 @@ actor TokenizerCache {
     return try await sharedEncoder!.value
   }
 
+  /// One download per folder. An actor is reentrant at `await`, so a `done` flag set after the download let every
+  /// parallel caller start its own download into the same `.download` file (on a fresh checkout, as in CI); they
+  /// all await one task instead. A failed download is forgotten, so the next caller retries.
   func ensure(dir: URL, base: URL, files: [ManifestEntry]) async throws {
     if done.contains(dir) { return }
-    try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-    for entry in files {
-      try await VerifiedDownload.fetch(entry, base: base, into: dir, fetcher: URLSessionFetcher())
+    let task = inFlight[dir] ?? Task {
+      try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
+      for entry in files {
+        try await VerifiedDownload.fetch(entry, base: base, into: dir, fetcher: URLSessionFetcher())
+      }
     }
+    inFlight[dir] = task
+    do { try await task.value } catch { inFlight[dir] = nil; throw error }
+    inFlight[dir] = nil
     done.insert(dir)
   }
 }
